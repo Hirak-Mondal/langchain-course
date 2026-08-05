@@ -1,4 +1,6 @@
+import sys
 from dotenv import load_dotenv
+sys.stdout.reconfigure(encoding='utf-8')
 from langchain.agents import create_agent
 from langchain.tools import tool
 from langchain_core.messages import HumanMessage
