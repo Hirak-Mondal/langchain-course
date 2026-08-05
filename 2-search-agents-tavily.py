@@ -6,9 +6,24 @@ from langchain.tools import tool
 from langchain_core.messages import HumanMessage
 from langchain_ollama import ChatOllama
 from tavily import TavilyClient
+from typing import List
+from pydantic import BaseModel, Field
 
 load_dotenv()
 tavily = TavilyClient()
+
+class Source(BaseModel):
+    """
+    Schema for a source used by the agent
+    """
+    url: str = Field(description="The URL of the source")
+
+class AgentResponse(BaseModel):
+    """
+    Schema for agent response
+    """
+    answer: str = Field(description="The agent's answer to the query")
+    sources: List[Source] = Field(default_factory=list,  description="The list of sources used to generate the answer")
 
 @tool
 def search(query:str) -> str:
@@ -25,7 +40,9 @@ def search(query:str) -> str:
 
 llm = ChatOllama(model="llama3.2", temperature=0)
 tools= [search]
-agent= create_agent(model=llm, tools=tools)
+# agent= create_agent(model=llm, tools=tools)
+agent= create_agent(model=llm, tools=tools, response_format=AgentResponse)
+#note this AgentResponse will work in case of chatgpt format, not in case of ollama
 
 
 def main():
