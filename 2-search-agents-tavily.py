@@ -1,4 +1,3 @@
-from numpy import result_type
 from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain.tools import tool
